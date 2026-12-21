@@ -6,4 +6,4 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "CI of ${{ github.head_ref }} at ${{ github.event.pull_request.head.sha }}, version 1"
+      - run: echo "CI of ${{ github.head_ref }} at ${{ github.event.pull_request.head.sha }}, version 2"
