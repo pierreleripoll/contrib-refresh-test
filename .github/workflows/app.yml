@@ -1,0 +1,34 @@
+# Runs scripts/app.sh with the token of the GitHub App. Start it with run.sh.
+name: App
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What the App does
+        type: choice
+        options: [open-pr, push-commit, refresh, open-many, refresh-all, close-all]
+      arg:
+        description: The number of the pull request (push-commit, refresh), or how many (open-many)
+        type: string
+        default: ""
+concurrency:
+  group: app
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.CONTRIB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CONTRIB_APP_PRIVATE_KEY }}
+      - name: The App acts
+        run: bash scripts/app.sh "$ACTION" "$ARG"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          REPO: ${{ github.repository }}
+          ACTION: ${{ inputs.action }}
+          ARG: ${{ inputs.arg }}

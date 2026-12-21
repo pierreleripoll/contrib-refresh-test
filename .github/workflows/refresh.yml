@@ -1,0 +1,24 @@
+# The workflow of the design note, with an echo in place of the action
+# refresh/, and a wait of 2 minutes in place of 10. Test 3: does a push
+# cancel the run that waits, and not a run by hand with a number?
+name: Refresh
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: The pull request to refresh now. Empty for all
+        type: number
+concurrency:
+  group: refresh-${{ github.ref_name }}-${{ inputs.number || 'all' }}
+  cancel-in-progress: true
+permissions: {}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for other merges
+        if: github.event_name == 'push'
+        run: sleep 120
+      - run: echo "Refresh of ${{ inputs.number || 'all' }} after ${{ github.sha }}"

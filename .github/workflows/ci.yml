@@ -1,0 +1,9 @@
+# The CI of the contributions. Test 1: does it start with no click?
+name: CI
+on: pull_request
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CI of ${{ github.head_ref }} at ${{ github.event.pull_request.head.sha }}, version 1"
